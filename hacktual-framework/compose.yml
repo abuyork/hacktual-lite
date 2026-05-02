@@ -1,0 +1,40 @@
+services:
+
+  # ── Primary web-pentest container ─────────────────────────────────────────
+  hacktual-lite:
+    build:
+      context: ..
+      dockerfile: hacktual-framework/Dockerfile
+    image: hacktual-lite:latest
+    container_name: hacktual-lite
+    network_mode: host
+    volumes:
+      - ../workspace:/workspace
+      # Bind kb/ so chain library updates land in the container without rebuild.
+      - ./kb:/opt/hacktual/kb:ro
+      # Bind scripts/ so framework helper scripts are picked up without rebuild.
+      - ./scripts:/opt/hacktual/scripts:ro
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    mem_limit: 2g
+    cpus: "2"
+
+  # ── Caido — Intercepting proxy / scanner (Burp alternative) ───────────────
+  # Start with:  sandbox.sh caido start
+  # Web UI at:   http://localhost:7070
+  # Tools in hacktual-lite reach Caido via:  http://127.0.0.1:7070
+  caido:
+    image: caido/caido:latest
+    container_name: caido
+    ports:
+      - "127.0.0.1:7070:8080"
+    volumes:
+      - caido_data:/home/user/.local/share/caido
+    restart: unless-stopped
+
+volumes:
+  caido_data:
