@@ -1,0 +1,15 @@
+# Pyrefly type-checker configuration for the web UI backend.
+#
+# Without this, Pyrefly defaults to the host's system Python (e.g.
+# /opt/homebrew/.../python@3.14) and reports `fastapi`/`uvicorn` as missing
+# imports — even though they're installed inside `.venv/` after `run.sh`
+# creates the project venv.
+#
+# Pyrefly resolves `python-interpreter` relative to this file's directory,
+# then queries that interpreter for its `sys.path` to find site-packages.
+
+project-includes = ["**/*.py"]
+project-excludes = [".venv/**", "frontend/**"]
+
+python-interpreter = ".venv/bin/python3"
+python-version = "3.10"

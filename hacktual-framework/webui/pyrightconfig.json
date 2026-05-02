@@ -1,0 +1,9 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.10",
+  "include": ["server.py"],
+  "exclude": ["frontend/**", ".venv/**"],
+  "reportMissingImports": "warning",
+  "reportMissingTypeStubs": "none"
+}
