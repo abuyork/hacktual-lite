@@ -1,0 +1,122 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# CONFIDENTIAL — implementation details kept out of the public repo
+# (tool inventory, custom scripts, exploit chains, agent prompts, hook logic)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# System prompt / project brief — describes every tool & feature
+CLAUDE.md
+
+# Main CLI launcher — embeds the full tool list & phase map
+hacktual
+
+# Container build — full tool inventory (~80 web pentest tools)
+hacktual-framework/Dockerfile
+
+# Custom helper scripts — the unique tooling (oracles, scanners, engines)
+hacktual-framework/scripts/
+
+# Knowledge base — exploit chain library + finding graph (methodology)
+hacktual-framework/kb/
+
+# Pre/Post-tool hooks — diversity gate + stuck detector + auto-ingest logic
+hacktual-framework/hooks/
+
+# Report template — structure of generated deliverables
+hacktual-framework/report_template.md
+
+# Claude agent definitions, slash commands, and hook scripts (prompts)
+.claude/agents/
+.claude/commands/
+.claude/hooks/
+
+# Hook wiring — names diversity_gate / stuck_detector / stop_guard scripts
+.claude/settings.json
+
+# WebUI server — references chain dirs, oracle script names, state_engine
+hacktual-framework/webui/server.py
+
+# WebUI internal docs — describe state_engine + chains panel
+hacktual-framework/webui/README.md
+
+# Top-level CLI runner — orchestrates state_engine / chain_lookup / hooks
+run.sh
+
+# Container sandbox wrapper — lists oracle script names (confirm_*)
+hacktual-framework/sandbox.sh
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Standard ignores
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.env
+.venv
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Node / Vite (webui frontend)
+node_modules/
+*.tsbuildinfo
+dist/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.project
+.pydevproject
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+.directory
+
+# Misc
+*.log
+*.sqlite
+*.db
+*.bak
+*.tmp
+*.temp
+
+# Engagement data — never commit live target data
+workspace/
+
+# Claude local state
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# WebUI session state
+hacktual-framework/webui/.sessions/
+hacktual-framework/webui/__pycache__/
